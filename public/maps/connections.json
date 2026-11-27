@@ -1,0 +1,18 @@
+[
+ {
+  "a": "ville-cedolan",
+  "edgeA": "S",
+  "offA": 0,
+  "b": "route-1",
+  "edgeB": "N",
+  "offB": 2
+ },
+ {
+  "a": "bourg-depart",
+  "edgeA": "N",
+  "offA": 0,
+  "b": "route-1",
+  "edgeB": "S",
+  "offB": 4
+ }
+]

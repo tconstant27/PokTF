@@ -1,0 +1,162 @@
+[
+ {
+  "id": "bourg-depart",
+  "name": "Bourg-Départ",
+  "npcs": {
+   "door-explainer": {
+    "sprite": "characters/NPC 06.png",
+    "facing": "down",
+    "source": "Door explainer"
+   }
+  },
+  "width": 32,
+  "height": 21
+ },
+ {
+  "id": "maison-joueur",
+  "name": "Maison",
+  "npcs": {
+   "mom": {
+    "sprite": "characters/NPC 28.png",
+    "facing": "left",
+    "source": "Mom"
+   },
+   "choices-npc": {
+    "sprite": "characters/NPC 08.png",
+    "facing": "right",
+    "source": "Choices NPC"
+   },
+   "text-formatting-npc": {
+    "sprite": "characters/NPC 07.png",
+    "facing": "left",
+    "source": "Text formatting NPC"
+   },
+   "pokémon-checking-npc": {
+    "sprite": "characters/trainer_SCIENTIST.png",
+    "facing": "right",
+    "source": "Pokémon-checking NPC"
+   }
+  },
+  "width": 31,
+  "height": 15
+ },
+ {
+  "id": "labo",
+  "name": "Laboratoire",
+  "npcs": {
+   "professor": {
+    "sprite": "characters/phone001.png",
+    "facing": "down",
+    "source": "Professor"
+   },
+   "dex-access": {
+    "sprite": "characters/trainer_SCIENTIST.png",
+    "facing": "right",
+    "source": "Dex access"
+   }
+  },
+  "width": 20,
+  "height": 15
+ },
+ {
+  "id": "maison-voisine",
+  "name": "Maison voisine",
+  "npcs": {
+   "daisy": {
+    "sprite": "characters/NPC 26.png",
+    "facing": "down",
+    "source": "Daisy"
+   },
+   "dr-footstep": {
+    "sprite": "characters/NPC 07.png",
+    "facing": "down",
+    "source": "Dr Footstep"
+   },
+   "effort-ribbon-giver": {
+    "sprite": "characters/NPC 04.png",
+    "facing": "down",
+    "source": "Effort ribbon giver"
+   },
+   "contest-ribbon-giver": {
+    "sprite": "characters/trainer_LADY.png",
+    "facing": "down",
+    "source": "Contest ribbon giver"
+   },
+   "stats-judge": {
+    "sprite": "characters/NPC 10.png",
+    "facing": "down",
+    "source": "Stats judge"
+   }
+  },
+  "width": 20,
+  "height": 15
+ },
+ {
+  "id": "route-1",
+  "name": "Route 1",
+  "npcs": {},
+  "width": 36,
+  "height": 24
+ },
+ {
+  "id": "maison-route-1",
+  "name": "Maison de la Route 1",
+  "npcs": {
+   "kurt": {
+    "sprite": "characters/NPC 18.png",
+    "facing": "down",
+    "source": "Kurt"
+   }
+  },
+  "width": 20,
+  "height": 15
+ },
+ {
+  "id": "ville-cedolan",
+  "name": "Cédolan",
+  "npcs": {},
+  "width": 60,
+  "height": 43
+ },
+ {
+  "id": "centre-pokemon",
+  "name": "Centre Pokémon",
+  "npcs": {
+   "nurse": {
+    "sprite": "characters/NPC 16.png",
+    "facing": "down",
+    "source": "Nurse"
+   },
+   "bill": {
+    "sprite": "characters/NPC 25.png",
+    "facing": "left",
+    "source": "Bill"
+   }
+  },
+  "width": 20,
+  "height": 15
+ },
+ {
+  "id": "arene-cedolan",
+  "name": "Arène de Cédolan",
+  "npcs": {
+   "gym-guy": {
+    "sprite": "characters/NPC 15.png",
+    "facing": "down",
+    "source": "Gym Guy"
+   },
+   "brock": {
+    "sprite": "characters/trainer_LEADER_Brock.png",
+    "facing": "down",
+    "source": "Brock"
+   },
+   "trainer-3": {
+    "sprite": "characters/trainer_CAMPER.png",
+    "facing": "right",
+    "source": "Trainer(3)"
+   }
+  },
+  "width": 20,
+  "height": 17
+ }
+]

@@ -1,0 +1,8 @@
+Sprites des Pokémon (à copier depuis Pokémon Essentials) :
+
+  Pokemon Essentials/Graphics/Pokemon/Front  ->  public/sprites/Front
+  Pokemon Essentials/Graphics/Pokemon/Back   ->  public/sprites/Back
+
+Noms de fichiers façon Essentials : PIKACHU.png, NIDORANfE.png…
+Autre format accepté : public/sprites/25.png et public/sprites/back/25.png (numéro du Pokédex).
+S'il manque un fichier, le jeu affiche une silhouette avec le nom du Pokémon.

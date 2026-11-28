@@ -3,11 +3,11 @@
  * Toujours affichés sous l'écran. Dans un dialogue ou un menu, ils envoient
  * "valider" / "retour" / les directions à l'interface ; sur la carte, ils
  * pilotent le joueur.
- *   A = parler / valider   B = retour   Start = menu   Select = marche / course
+ *   A = parler / valider   B = retour (ne fait rien sur la carte)   Start = menu   Select = marche / course
  */
 import { el, uiAction } from './dom.js';
 
-export const touch = { dir: null, a: false, b: false, run: false };
+export const touch = { dir: null, a: false, b: false, start: false, run: false };
 
 export const isTouchDevice = () => window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
 
@@ -72,13 +72,13 @@ export function mountTouchPad() {
     el('div', { class: 'gbc-ab' }, round('b', 'back'), round('a', 'ok'), el('span', { class: 'gbc-lab b' }, 'B'), el('span', { class: 'gbc-lab a' }, 'A')),
     el('div', { class: 'gbc-pills' },
       pill('Select', (b) => { touch.run = !touch.run; b.classList.toggle('on', touch.run); }),
-      pill('Start', () => { if (!uiAction('back')) touch.b = true; }))));
+      pill('Start', () => { if (!uiAction('back')) touch.start = true; }))));
 }
 
 /** Les boutons de la console restent toujours visibles (conservé pour compatibilité). */
 export function showTouchPad() {}
 
-/** Lit et remet à zéro un appui sur A ou B. */
+/** Lit et remet à zéro un appui (a, b ou start). */
 export function consume(name) {
   const v = touch[name];
   touch[name] = false;

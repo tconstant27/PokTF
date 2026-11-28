@@ -406,10 +406,11 @@ export class OverworldScene extends Phaser.Scene {
     if (uiBusy()) {
       // On "consomme" les appuis faits pendant un dialogue pour éviter qu'ils ne relancent une action
       this.pressQueue = [];
-      consume('a'); consume('b');
+      consume('a'); consume('b'); consume('start');
       return;
     }
-    if (this.takePress(['x', 'X', 'Escape']) || consume('b')) { this.openMenu(); return; }
+    consume('b'); // B ne fait rien sur la carte : le menu s'ouvre avec Start (ou Échap au clavier)
+    if (this.takePress(['Escape', 'Tab']) || consume('start')) { this.openMenu(); return; }
     if (this.takePress(['Enter', ' ', 'z', 'Z']) || consume('a')) { this.interact(); return; }
     this.pressQueue = [];
 

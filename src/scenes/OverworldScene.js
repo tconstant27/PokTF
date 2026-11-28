@@ -632,7 +632,17 @@ export class OverworldScene extends Phaser.Scene {
     bubble.add(this.add.text(0, 0, '!', { fontFamily: 'Verdana, sans-serif', fontSize: '10px', color: '#e03030', fontStyle: 'bold' }).setOrigin(0.5).setResolution(4));
     await wait(700);
     bubble.destroy();
-    for (let i = 1; i < distance; i++) await npc.walk(npc.facing, WALK_MS);
+    // Avance jusqu'à la case juste devant le joueur, en recalculant la distance à chaque pas
+    const [vx, vy] = VEC[npc.facing];
+    for (let i = 0; i < 20; i++) {
+      const nx = npc.x + vx;
+      const ny = npc.y + vy;
+      if (nx === this.player.x && ny === this.player.y) break; // arrivé au contact
+      if (this.isBlocked(nx, ny)) break;
+      // Dépassé le joueur ? on s'arrête (sécurité)
+      if ((vx !== 0 && (this.player.x - npc.x) * vx <= 0) || (vy !== 0 && (this.player.y - npc.y) * vy <= 0)) break;
+      await npc.walk(npc.facing, WALK_MS);
+    }
     this.player.face(OPPOSITE[npc.facing]);
     await this.trainerBattle(npc);
   }

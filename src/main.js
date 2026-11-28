@@ -5,6 +5,7 @@
 import Phaser from 'phaser';
 import './styles/ui.css';
 import { layer } from './ui/dom.js';
+import { mountTouchPad } from './ui/TouchPad.js';
 import { GAME_W, GAME_H } from './core/view.js';
 import { game } from './core/state.js';
 import { TitleScene } from './scenes/TitleScene.js';
@@ -14,6 +15,7 @@ import { BattleScene } from './scenes/BattleScene.js';
 
 // Ordre d'empilement des calques de l'interface HTML (du plus bas au plus haut)
 ['screen', 'hud', 'menu', 'text', 'panel', 'choice', 'panel2', 'toast', 'touch'].forEach(layer);
+mountTouchPad();
 
 const phaserGame = new Phaser.Game({
   type: Phaser.AUTO,

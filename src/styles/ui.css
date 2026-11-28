@@ -28,21 +28,101 @@ html, body {
   height: 100%;
   background: #15151c;
   overflow: hidden;
-  touch-action: manipulation;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
 }
 
-#screen {
+/* ---------- Coque Game Boy ---------- */
+#gb {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: min(100vw, calc(100vh * 4 / 3));
-  height: min(100vh, calc(100vw * 3 / 4));
+  width: min(100vw, 61dvh);
+  height: min(100dvh, 200vw);
+  container-type: inline-size;
+}
+.gb-shell {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  background: linear-gradient(160deg, #d4d0c8 0%, #c4c0b6 100%);
+  border-radius: 3cqw 3cqw 16cqw 3cqw;
+  padding: 5cqw 6cqw 4cqw;
+  box-shadow: inset 0 0 0 0.6cqw #e8e4dc, inset 0 -1.4cqw 0 rgba(0,0,0,.14), 0 0 0 0.5cqw #8b877e;
+}
+.gb-bezel {
+  background: #5a5c6e;
+  border-radius: 2.4cqw 2.4cqw 12cqw 2.4cqw;
+  padding: 3.4cqw 7cqw 5cqw;
+  position: relative;
+  box-shadow: inset 0 0.6cqw 1.6cqw rgba(0,0,0,.45);
+}
+.gb-led { position: absolute; left: 1.6cqw; top: 14cqw; display: flex; flex-direction: column; align-items: center; gap: .6cqw; color: #c9c6d8; font: bold 1.7cqw/1 Verdana, sans-serif; letter-spacing: .15cqw; }
+.gb-led i { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #e02828; box-shadow: 0 0 1.6cqw #ff4040; }
+.gb-led span { display: none; }
+#screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   container-type: size;
   background: #000;
   overflow: hidden;
+  border-radius: .6cqw;
+  box-shadow: 0 0 0 .5cqw #2c2d3a;
 }
+.gb-logo { margin: 3cqw 0 0 1cqw; font: italic bold 5.4cqw/1 "Trebuchet MS", Verdana, sans-serif; color: #3a3a8a; letter-spacing: .1cqw; }
+.gb-logo em { font-style: italic; color: #8b1a4a; }
+#gb-controls { position: relative; flex: 1 1 auto; min-height: 0; }
+.gb-speaker { position: absolute; right: 7cqw; bottom: 3.4cqw; display: flex; gap: 1.8cqw; transform: rotate(-28deg); }
+.gb-speaker i { width: 1.1cqw; height: 11cqw; border-radius: 1cqw; background: #8e8a80; box-shadow: inset 0 0 0 .2cqw rgba(0,0,0,.2); }
+
+/* Commandes */
+.gbc { position: absolute; inset: 0; touch-action: none; }
+.gbc-cross {
+  position: absolute; left: 1cqw; top: 6cqw;
+  width: 40cqw; height: 40cqw;
+  touch-action: none;
+}
+.gbc-cross .arm { position: absolute; background: #2c2c34; box-shadow: inset 0 -0.6cqw 0 rgba(255,255,255,.08), 0 0.6cqw 0 rgba(0,0,0,.35); }
+.gbc-cross .arm.h { left: 0; top: 13.3cqw; width: 100%; height: 13.4cqw; border-radius: 2cqw; }
+.gbc-cross .arm.v { top: 0; left: 13.3cqw; height: 100%; width: 13.4cqw; border-radius: 2cqw; }
+.gbc-cross .hub { position: absolute; left: 14.5cqw; top: 14.5cqw; width: 11cqw; height: 11cqw; border-radius: 50%; background: radial-gradient(#3a3a44, #26262e); }
+.gbc-cross .mark { position: absolute; color: #7a7a88; font: bold 5cqw/1 Verdana, sans-serif; pointer-events: none; }
+.gbc-cross .mark.up { left: 17.4cqw; top: 2.2cqw; }
+.gbc-cross .mark.down { left: 17.4cqw; bottom: 2cqw; }
+.gbc-cross .mark.left { left: 3cqw; top: 17.4cqw; }
+.gbc-cross .mark.right { right: 3cqw; top: 17.4cqw; }
+.gbc-cross.dir-up .mark.up, .gbc-cross.dir-down .mark.down, .gbc-cross.dir-left .mark.left, .gbc-cross.dir-right .mark.right { color: #fff; }
+.gbc-cross[class*="dir-"] .arm { filter: brightness(1.35); }
+
+.gbc-ab { position: absolute; right: 2cqw; top: 8cqw; width: 42cqw; height: 34cqw; transform: rotate(-24deg); }
+.gbc-btn {
+  position: absolute; width: 19cqw; height: 19cqw; border-radius: 50%;
+  border: none; padding: 0;
+  background: radial-gradient(circle at 35% 30%, #b8325e, #8b1a4a 70%);
+  color: rgba(255,255,255,.0);
+  box-shadow: 0 1cqw 0 #5a0f2e, 0 1.6cqw 1.6cqw rgba(0,0,0,.35);
+  touch-action: none;
+}
+.gbc-btn.pressed { transform: translateY(.8cqw); box-shadow: 0 .2cqw 0 #5a0f2e; }
+.gbc-btn.b { left: 0; top: 13cqw; }
+.gbc-btn.a { right: 0; top: 2cqw; }
+.gbc-lab { position: absolute; font: bold 5cqw/1 "Trebuchet MS", Verdana, sans-serif; color: #3a3a8a; pointer-events: none; }
+.gbc-lab.b { left: 6.6cqw; top: 33.4cqw; }
+.gbc-lab.a { right: 6.4cqw; top: 22.4cqw; }
+
+.gbc-pills { position: absolute; left: 0; right: 0; bottom: 8cqw; display: flex; justify-content: center; gap: 9cqw; transform: rotate(-24deg); }
+.gbc-pill-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; }
+.gbc-pill {
+  width: 17cqw; height: 6cqw; border-radius: 3cqw; border: none; padding: 0;
+  background: #8e8a82; box-shadow: 0 .8cqw 0 #6c6860, inset 0 .4cqw 0 rgba(255,255,255,.25);
+  touch-action: none;
+}
+.gbc-pill.pressed { transform: translateY(.6cqw); box-shadow: 0 .1cqw 0 #6c6860; }
+.gbc-pill.on { background: #e8a030; }
+.gbc-pill-lab { font: bold 3.1cqw/1 "Trebuchet MS", Verdana, sans-serif; color: #3a3a8a; letter-spacing: .2cqw; }
 
 #game, #game canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 
@@ -368,26 +448,6 @@ html, body {
 @keyframes mapname { 0% { transform: translateY(-150%); } 12%, 85% { transform: translateY(0); } 100% { transform: translateY(-150%); } }
 
 /* ---------- Commandes tactiles ---------- */
-#ui .layer[data-name="touch"] { pointer-events: none; }
-.touchpad { position: absolute; inset: 0; pointer-events: none; }
-.touchpad button {
-  pointer-events: auto;
-  position: absolute;
-  border: none; font: inherit; color: rgba(255,255,255,.9);
-  background: rgba(20, 20, 28, 0.38);
-  touch-action: none;
-}
-.tp-cross { position: absolute; left: calc(var(--px) * 6); bottom: calc(var(--px) * 6); width: calc(var(--px) * 66); height: calc(var(--px) * 66); }
-.tp-dir { width: calc(var(--px) * 22); height: calc(var(--px) * 22); border-radius: calc(var(--px) * 4); font-size: calc(var(--px) * 10); }
-.tp-up { left: calc(var(--px) * 22); top: 0; }
-.tp-down { left: calc(var(--px) * 22); bottom: 0; }
-.tp-left { left: 0; top: calc(var(--px) * 22); }
-.tp-right { right: 0; top: calc(var(--px) * 22); }
-.tp-actions { position: absolute; right: calc(var(--px) * 6); bottom: calc(var(--px) * 10); width: calc(var(--px) * 64); height: calc(var(--px) * 48); }
-.tp-btn { width: calc(var(--px) * 26); height: calc(var(--px) * 26); border-radius: 50%; font-size: calc(var(--px) * 11); font-weight: bold; }
-.tp-a { right: 0; top: 0; background: rgba(232, 72, 60, 0.55) !important; }
-.tp-b { left: 0; bottom: 0; background: rgba(60, 136, 232, 0.55) !important; }
-
 /* ---------- Questionnaire ---------- */
 .quiz-answers {
   position: absolute;
